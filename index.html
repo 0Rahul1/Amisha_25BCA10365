@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Stories That Matter</title>
+  <meta name="description" content="A premium blog and news platform delivering curated stories in technology, business, lifestyle, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════════════════════
+       TOKENS
+    ══════════════════════════════════════════════════════ */
+    :root {
+      --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --t1: 0.15s; --t2: 0.25s; --t3: 0.4s; --t4: 0.6s;
+      --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-2xl: 28px;
+      --max-w: 1280px;
+      --nav-h: 60px;
+    }
+
+    /* ── DARK (teal / warm charcoal) ─────────────────── */
+    [data-theme="dark"] {
+      --bg:          #0e1111;
+      --bg-raised:   #161a1a;
+      --bg-card:     #181d1d;
+      --bg-card-h:   #1f2626;
+      --bg-input:    rgba(255,255,255,0.04);
+      --bg-input-f:  rgba(255,255,255,0.07);
+      --bg-overlay:  rgba(10,12,12,0.94);
+      --bg-badge:    rgba(255,255,255,0.055);
+      --bg-tag:      rgba(45,212,191,0.08);
+      --bd:          rgba(255,255,255,0.06);
+      --bd-h:        rgba(255,255,255,0.12);
+      --c1:          #f0f4f3;
+      --c2:          #8e9c9a;
+      --c3:          #4e5c5a;
+      --accent:      #2dd4bf;
+      --accent2:     #14b8a6;
+      --accent-deep: #0d9488;
+      --accent-g:    rgba(45,212,191,0.3);
+      --accent-s:    rgba(45,212,191,0.08);
+      --red:         #fb7185;
+      --red-s:       rgba(251,113,133,0.12);
+      --green:       #34d399;
+      --yellow:      #fbbf24;
+      --orange:      #fb923c;
+      --shadow-sm:   0 1px 4px rgba(0,0,0,0.35);
+      --shadow-md:   0 8px 30px rgba(0,0,0,0.5);
+      --shadow-lg:   0 20px 60px rgba(0,0,0,0.65);
+      --skeleton:    linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.03) 75%);
+      --scroll-thumb:rgba(255,255,255,0.08);
+      --hero-grad:   linear-gradient(to top, rgba(10,12,12,0.97) 0%, rgba(10,12,12,0.55) 45%, rgba(10,12,12,0.12) 100%);
+    }
+
+    /* ── LIGHT (teal / warm cream) ───────────────────── */
+    [data-theme="light"] {
+      --bg:          #f7f8f6;
+      --bg-raised:   #ffffff;
+      --bg-card:     #ffffff;
+      --bg-card-h:   #fcfdfc;
+      --bg-input:    rgba(0,0,0,0.035);
+      --bg-input-f:  #ffffff;
+      --bg-overlay:  rgba(247,248,246,0.96);
+      --bg-badge:    rgba(0,0,0,0.04);
+      --bg-tag:      rgba(13,148,136,0.07);
+      --bd:          rgba(0,0,0,0.07);
+      --bd-h:        rgba(0,0,0,0.13);
+      --c1:          #111c1b;
+      --c2:          #546663;
+      --c3:          #a3b2af;
+      --accent:      #0d9488;
+      --accent2:     #0f766e;
+      --accent-deep: #115e59;
+      --accent-g:    rgba(13,148,136,0.18);
+      --accent-s:    rgba(13,148,136,0.06);
+      --red:         #e11d48;
+      --red-s:       rgba(225,29,72,0.07);
+      --green:       #059669;
+      --yellow:      #d97706;
+      --orange:      #ea580c;
+      --shadow-sm:   0 1px 4px rgba(0,0,0,0.05);
+      --shadow-md:   0 8px 28px rgba(0,0,0,0.08);
+      --shadow-lg:   0 16px 50px rgba(0,0,0,0.12);
+      --skeleton:    linear-gradient(90deg, rgba(0,0,0,0.03) 25%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0.03) 75%);
+      --scroll-thumb:rgba(0,0,0,0.1);
+      --hero-grad:   linear-gradient(to top, rgba(247,248,246,0.98) 0%, rgba(247,248,246,0.5) 45%, rgba(247,248,246,0.08) 100%);
+    }
+
+    /* ── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--sans); font-size: 16px; scroll-behavior: smooth; height: 100%; }
+    body {
+      background: var(--bg); color: var(--c1); min-height: 100vh;
+      transition: background var(--t2) var(--ease), color var(--t2) var(--ease);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; } ul { list-style: none; }
+    button { font-family: var(--sans); cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--accent-s); color: var(--accent); }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
+
+    /* ── SCROLL PROGRESS ─────────────────────────────── */
+    .scroll-prog {
+      position: fixed; top: 0; left: 0; height: 2.5px; z-index: 1000;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0; box-shadow: 0 0 10px var(--accent-g);
+    }
+
+    /** ════════════════════════════════════════════════════
+        NAVBAR
+    ════════════════════════════════════════════════════ **/
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      height: var(--nav-h); background: var(--bg);
+      border-bottom: 1px solid transparent;
+      transition: background var(--t2) var(--ease), border-color var(--t2) var(--ease), box-shadow var(--t2) var(--ease);
+    }
+    .nav.scrolled { border-bottom-color: var(--bd); box-shadow: var(--shadow-sm); background: var(--bg-raised); }
+    .nav-in {
+      max-width: var(--max-w); margin: 0 auto; height: 100%;
+      padding: 0 28px; display: flex; align-items: center; gap: 20px;
+    }
+
+    /* Brand */
+    .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; box-shadow: 0 3px 14px var(--accent-g);
+      transition: transform var(--t3) var(--spring);
+    }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+    .brand-name { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.3px; }
+
+    /* Desktop search */
+    .nav-search {
+      flex: 1; max-width: 320px; margin-left: auto;
+      position: relative;
+    }
+    .nav-search-ico {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--c3); pointer-events: none; line-height: 0;
+    }
+    .search-inp {
+      width: 100%; height: 38px; padding: 0 14px 0 38px;
+      background: var(--bg-input); border: 1.5px solid var(--bd);
+      border-radius: 99px; font-size: 0.82rem; font-weight: 500;
+      color: var(--c1); outline: none; transition: all var(--t2) var(--ease);
+    }
+    .search-inp::placeholder { color: var(--c3); }
+    .search-inp:focus { border-color: var(--accent); background: var(--bg-input-f); box-shadow: 0 0 0 3px var(--accent-s); }
+
+    /* Nav buttons */
+    .nav-acts { display: flex; align-items: center; gap: 5px; }
+    .nav-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1.5px solid var(--bd); background: transparent;
+      color: var(--c2); display: flex; align-items: center; justify-content: center;
+      transition: all var(--t2) var(--ease); position: relative;
+    }
+    .nav-btn:hover { border-color: var(--bd-h); color: var(--accent); background: var(--accent-s); }
+    .nav-btn .dot {
+      position: absolute; top: -3px; right: -3px;
+      width: 15px; height: 15px; border-radius: 50%;
+      background: var(--red); color: #fff; font-size: 0.56rem; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
+      border: 2px solid var(--bg-raised);
+    }
+    .nav-btn .dot.show { display: flex; }
+
+    /* Mobile search */
+    .mob-search {
+      display: none; max-width: var(--max-w); margin: 0 auto;
+      padding: 14px 28px 0; position: relative;
+    }
+    .mob-search .search-ico-m {
+      position: absolute; left: 40px; top: 50%; transform: translateY(-15%);
+      color: var(--c3); pointer-events: none; line-height: 0;
+    }
+    .mob-search input {
+      width: 100%; height: 42px; padding: 0 14px 0 40px;
+      background: var(--bg-input); border: 1.5px solid var(--bd);
+      border-radius: var(--r-md); font-size: 0.84rem;
+      color: var(--c1); outline: none; font-family: var(--sans);
+      transition: all var(--t2) var(--ease);
+    }
+    .mob-search input::placeholder { color: var(--c3); }
+    .mob-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-s); }
+    @media (max-width: 720px) { .mob-search { display: block; } .nav-search { display: none; } }
+
+    /** ════════════════════════════════════════════════════
+        HERO
+    ════════════════════════════════════════════════════ **/
+    .hero { max-width: var(--max-w); margin: 0 auto; padding: 32px 28px 0; }
+    .hero-card {
+      position: relative; border-radius: var(--r-2xl);
+      overflow: hidden; cursor: pointer;
+      min-height: 480px; display: flex; align-items: flex-end;
+      transition: transform var(--t3) var(--ease), box-shadow var(--t3) var(--ease);
+    }
+    .hero-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 8s var(--ease);
+    }
+    .hero-card:hover .hero-bg { transform: scale(1.04); }
+    .hero-ov { position: absolute; inset: 0; background: var(--hero-grad); }
+    .hero-body {
+      position: relative; z-index: 1;
+      padding: 52px; max-width: 620px;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 99px;
+      background: var(--accent); color: #fff;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 18px;
+    }
+    .hero-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .hero-h {
+      font-family: var(--serif); font-size: 2.75rem; font-weight: 400;
+      line-height: 1.12; letter-spacing: -0.3px; margin-bottom: 16px; color: #fff;
+    }
+    .hero-sub {
+      font-size: 0.92rem; line-height: 1.6; color: rgba(255,255,255,0.62);
+      margin-bottom: 22px; max-width: 520px;
+    }
+    .hero-row {
+      display: flex; align-items: center; gap: 18px;
+      font-size: 0.78rem; color: rgba(255,255,255,0.5);
+    }
+    .hero-auth { display: flex; align-items: center; gap: 8px; }
+    .av {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .hero-row span { color: rgba(255,255,255,0.6); font-weight: 500; }
+    .hero-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+
+    /** ════════════════════════════════════════════════════
+        CATEGORY BAR
+    ════════════════════════════════════════════════════ **/
+    .cat-bar { max-width: var(--max-w); margin: 0 auto; padding: 32px 28px 0; }
+    .cat-bar-inner {
+      display: flex; gap: 6px; overflow-x: auto;
+      padding-bottom: 4px; scrollbar-width: none;
+    }
+    .cat-bar-inner::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      padding: 7px 18px; border-radius: 99px;
+      border: 1.5px solid var(--bd); background: transparent;
+      font-size: 0.78rem; font-weight: 600; color: var(--c2);
+      white-space: nowrap;
+      transition: all var(--t2) var(--ease);
+    }
+    .cat-btn:hover { border-color: var(--bd-h); color: var(--c1); }
+    .cat-btn.active {
+      background: var(--accent); color: #fff;
+      border-color: var(--accent); box-shadow: 0 3px 12px var(--accent-g);
+    }
+
+    /** ════════════════════════════════════════════════════
+        MAIN GRID
+    ════════════════════════════════════════════════════ **/
+    .main {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 32px 28px 72px;
+      display: grid; grid-template-columns: 1fr 300px; gap: 40px;
+    }
+
+    /* ── SECTION TITLE ───────────────────────────────── */
+    .sec-title {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--c3); margin-bottom: 22px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sec-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--bd);
+    }
+
+    /* ── CARD GRID ───────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 22px;
+    }
+
+    /* ── CARD ────────────────────────────────────────── */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--bd);
+      border-radius: var(--r-xl); overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; position: relative;
+      transition: all var(--t3) var(--ease);
+    }
+    .card:hover {
+      border-color: var(--bd-h); transform: translateY(-5px);
+      box-shadow: var(--shadow-md); background: var(--bg-card-h);
+    }
+    /* Stagger entrance */
+    .card { animation: cardIn var(--t4) var(--ease) backwards; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } }
+    .card:nth-child(1)  { animation-delay: 0s; }
+    .card:nth-child(2)  { animation-delay: 0.06s; }
+    .card:nth-child(3)  { animation-delay: 0.12s; }
+    .card:nth-child(4)  { animation-delay: 0.18s; }
+    .card:nth-child(5)  { animation-delay: 0.24s; }
+    .card:nth-child(6)  { animation-delay: 0.30s; }
+    .card:nth-child(7)  { animation-delay: 0.36s; }
+    .card:nth-child(8)  { animation-delay: 0.42s; }
+
+    .card-thumb {
+      position: relative; overflow: hidden; aspect-ratio: 16 / 9.5;
+    }
+    .card-img {
+      width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      transition: transform var(--t4) var(--ease);
+    }
+    .card:hover .card-img { transform: scale(1.06); }
+    .card-img-ov {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.15));
+      opacity: 0; transition: opacity var(--t2) var(--ease);
+    }
+    .card:hover .card-img-ov { opacity: 1; }
+
+    .card-pill {
+      position: absolute; top: 14px; left: 14px; z-index: 1;
+      padding: 3px 10px; border-radius: 6px;
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(10px);
+      color: #fff; font-size: 0.64rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .card-bm {
+      position: absolute; top: 12px; right: 12px; z-index: 1;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(0,0,0,0.45); backdrop-filter: blur(10px);
+      border: none; color: rgba(255,255,255,0.8); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(-4px);
+      transition: all var(--t2) var(--ease);
+    }
+    .card:hover .card-bm { opacity: 1; transform: translateY(0); }
+    .card-bm.saved { opacity: 1; transform: translateY(0); color: var(--yellow); }
+    .card-bm:hover { background: rgba(0,0,0,0.65); }
+
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .card-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+    .card-tag {
+      font-size: 0.62rem; font-weight: 700; color: var(--accent);
+      padding: 2px 8px; border-radius: 4px; background: var(--bg-tag);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .card-h {
+      font-family: var(--serif); font-size: 1.2rem; font-weight: 400;
+      line-height: 1.3; margin-bottom: 8px; color: var(--c1);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      transition: color var(--t1) var(--ease);
+    }
+    .card:hover .card-h { color: var(--accent); }
+    .card-p {
+      font-size: 0.8rem; line-height: 1.6; color: var(--c2);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; margin-bottom: 16px; flex: 1;
+    }
+    .card-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid var(--bd);
+    }
+    .card-auth { display: flex; align-items: center; gap: 9px; }
+    .card-av { width: 26px; height: 26px; }
+    .card-auth-name { font-size: 0.74rem; font-weight: 600; color: var(--c1); display: block; }
+    .card-auth-date { font-size: 0.66rem; color: var(--c3); display: block; }
+
+    .like-btn {
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 4px; padding: 0;
+      font-size: 0.72rem; color: var(--c3); font-family: var(--sans);
+      transition: color var(--t1) var(--ease);
+    }
+    .like-btn:hover { color: var(--red); }
+    .like-btn.liked { color: var(--red); }
+    .like-btn.liked .heart-ico { animation: pop var(--t3) var(--spring); }
+    @keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.5)} 100%{transform:scale(1)} }
+    .heart-ico { display: inline-flex; transition: transform var(--t2) var(--ease); }
+
+    /* ── LOAD MORE ───────────────────────────────────── */
+    .load-wrap { text-align: center; margin-top: 32px; }
+    .load-btn {
+      padding: 11px 36px; border-radius: 99px;
+      border: 1.5px solid var(--bd); background: transparent;
+      font-size: 0.82rem; font-weight: 600; color: var(--c2);
+      transition: all var(--t2) var(--ease);
+    }
+    .load-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-s); }
+
+    .no-res { text-align: center; padding: 60px 20px; color: var(--c3); }
+    .no-res .ico { font-size: 44px; margin-bottom: 14px; opacity: 0.7; }
+    .no-res h4 { font-size: 1.05rem; font-weight: 700; color: var(--c2); margin-bottom: 4px; }
+
+    /* ── SKELETON ────────────────────────────────────── */
+    .skel { position: relative; overflow: hidden; border-radius: var(--r-md); }
+    .skel::after {
+      content: ''; position: absolute; inset: 0;
+      background: var(--skeleton); background-size: 200% 100%;
+      animation: shimmer 1.6s linear infinite;
+    }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .sk-card { background: var(--bg-card); border: 1px solid var(--bd); border-radius: var(--r-xl); overflow: hidden; }
+    .sk-img  { aspect-ratio: 16/9.5; background: var(--bg-input); }
+    .sk-body { padding: 20px; }
+    .sk-ln { height: 11px; border-radius: 4px; background: var(--bg-input); margin-bottom: 10px; }
+    .sk-ln.w60{width:60%} .sk-ln.w80{width:80%} .sk-ln.w45{width:45%}
+
+    /** ════════════════════════════════════════════════════
+        SIDEBAR
+    ════════════════════════════════════════════════════ **/
+    .side { display: flex; flex-direction: column; gap: 28px; }
+    .side-box {
+      background: var(--bg-card); border: 1px solid var(--bd);
+      border-radius: var(--r-xl); padding: 24px;
+      transition: border-color var(--t2) var(--ease);
+    }
+    .side-title {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--c3); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .side-title::after { content: ''; flex: 1; height: 1px; background: var(--bd); }
+
+    /* Trending */
+    .trend-list { display: flex; flex-direction: column; gap: 18px; }
+    .trend-item {
+      display: flex; gap: 14px; cursor: pointer;
+      padding: 6px 8px; margin: -6px -8px; border-radius: var(--r-md);
+      transition: background var(--t1) var(--ease);
+    }
+    .trend-item:hover { background: var(--bg-badge); }
+    .trend-n {
+      font-size: 1.3rem; font-weight: 900; color: var(--c3);
+      width: 26px; flex-shrink: 0; line-height: 1; font-family: var(--serif);
+      opacity: 0.6;
+    }
+    .trend-body { flex: 1; min-width: 0; }
+    .trend-body strong {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      line-height: 1.35; margin-bottom: 3px; color: var(--c1);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .trend-meta { font-size: 0.68rem; color: var(--c3); }
+
+    /* Newsletter */
+    .nl-p { font-size: 0.82rem; color: var(--c2); line-height: 1.6; margin-bottom: 14px; }
+    .nl-form { display: flex; flex-direction: column; gap: 8px; }
+    .nl-inp {
+      width: 100%; height: 42px; padding: 0 14px;
+      background: var(--bg-input); border: 1.5px solid var(--bd);
+      border-radius: var(--r-md); color: var(--c1); font-size: 0.84rem;
+      font-family: var(--sans); outline: none;
+      transition: all var(--t2) var(--ease);
+    }
+    .nl-inp::placeholder { color: var(--c3); }
+    .nl-inp:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-s); }
+    .nl-submit {
+      height: 42px; border: none; border-radius: var(--r-md);
+      background: var(--accent); color: #fff;
+      font-size: 0.84rem; font-weight: 700;
+      transition: all var(--t2) var(--ease);
+      box-shadow: 0 3px 12px var(--accent-g);
+    }
+    .nl-submit:hover { background: var(--accent-deep); transform: translateY(-1px); box-shadow: 0 6px 18px var(--accent-g); }
+    .nl-fine { font-size: 0.66rem; color: var(--c3); margin-top: 5px; }
+    .nl-ok {
+      display: none; align-items: center; gap: 8px;
+      padding: 10px; border-radius: var(--r-md);
+      background: rgba(34,197,94,0.1); color: var(--green);
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .nl-ok.show { display: flex; }
+
+    /* Tags cloud */
+    .tags-wrap { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag-c {
+      padding: 5px 12px; border-radius: 6px;
+      font-size: 0.7rem; font-weight: 600; color: var(--c2);
+      background: var(--bg-badge); border: 1px solid var(--bd);
+      cursor: pointer; transition: all var(--t1) var(--ease);
+    }
+    .tag-c:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-s); }
+
+    /** ════════════════════════════════════════════════════
+        ARTICLE MODAL
+    ════════════════════════════════════════════════════ **/
+    .art-ov {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 32px 16px; overflow-y: auto;
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--t3) var(--ease);
+    }
+    .art-ov.open { opacity: 1; pointer-events: auto; }
+    .art-ov.open .art-modal { transform: translateY(0); opacity: 1; }
+
+    .art-modal {
+      width: 100%; max-width: 760px;
+      background: var(--bg-raised); border: 1px solid var(--bd);
+      border-radius: var(--r-2xl); overflow: hidden;
+      box-shadow: var(--shadow-lg); position: relative;
+      transform: translateY(20px); opacity: 0;
+      transition: all var(--t4) var(--ease);
+    }
+
+    .art-close {
+      position: absolute; top: 14px; right: 14px; z-index: 10;
+      width: 34px; height: 34px; border-radius: 9px;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+      border: none; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--t2) var(--ease);
+    }
+    .art-close:hover { background: rgba(0,0,0,0.75); transform: rotate(90deg); }
+
+    .art-hero-img {
+      width: 100%; aspect-ratio: 2.2 / 1;
+      background-size: cover; background-position: center;
+    }
+    .art-inner { padding: 40px 44px 44px; }
+
+    .art-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 6px;
+      background: var(--bg-tag); color: var(--accent);
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; margin-bottom: 16px;
+    }
+    .art-h1 {
+      font-family: var(--serif); font-size: 2.1rem; font-weight: 400;
+      line-height: 1.18; letter-spacing: -0.2px; margin-bottom: 20px;
+    }
+    .art-meta-bar {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--bd);
+    }
+    .art-auth-info { display: flex; align-items: center; gap: 10px; }
+    .art-av { width: 36px; height: 36px; }
+    .art-auth-name { font-size: 0.86rem; font-weight: 700; color: var(--c1); }
+    .art-date { font-size: 0.76rem; color: var(--c3); }
+    .art-read { font-size: 0.76rem; color: var(--c3); display: flex; align-items: center; gap: 4px; }
+
+    .art-acts { display: flex; gap: 7px; margin-left: auto; }
+    .art-act-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      border: 1.5px solid var(--bd); background: transparent;
+      color: var(--c3); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--t2) var(--ease);
+    }
+    .art-act-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-s); }
+    .art-act-btn.bmsaved { color: var(--yellow); border-color: var(--yellow); }
+
+    .art-body { font-size: 1.02rem; line-height: 1.85; color: var(--c2); }
+    .art-body p { margin-bottom: 22px; }
+    .art-body h3 {
+      font-family: var(--serif); font-size: 1.4rem; font-weight: 400;
+      color: var(--c1); margin: 36px 0 14px;
+    }
+    .art-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 14px 22px; margin: 28px 0;
+      background: var(--accent-s); border-radius: 0 var(--r-md) var(--r-md) 0;
+      font-style: italic; color: var(--c2); font-size: 0.98rem;
+    }
+
+    .art-tags {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 28px;
+      padding-top: 22px; border-top: 1px solid var(--bd);
+    }
+    .art-tag {
+      padding: 4px 12px; border-radius: 6px;
+      background: var(--bg-badge); color: var(--c2);
+      font-size: 0.7rem; font-weight: 600;
+    }
+
+    .share-row {
+      display: flex; align-items: center; gap: 10px;
+      margin: 28px 0; padding: 16px 18px; border-radius: var(--r-md);
+      background: var(--bg-input); border: 1px solid var(--bd);
+    }
+    .share-row span { font-size: 0.8rem; font-weight: 700; color: var(--c2); margin-right: auto; }
+    .share-icon-btn {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1.5px solid var(--bd); background: transparent;
+      color: var(--c2); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--t1) var(--ease); font-size: 13px;
+    }
+    .share-icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-s); }
+
+    /* Comments */
+    .cmt-sec { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--bd); }
+    .cmt-title {
+      font-size: 0.96rem; font-weight: 800; margin-bottom: 22px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cmt-form { display: flex; gap: 10px; margin-bottom: 24px; }
+    .cmt-form-av {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.68rem; font-weight: 700; flex-shrink: 0;
+    }
+    .cmt-form-body { flex: 1; }
+    .cmt-input {
+      width: 100%; min-height: 44px; padding: 10px 14px;
+      background: var(--bg-input); border: 1.5px solid var(--bd);
+      border-radius: var(--r-md); color: var(--c1);
+      font-family: var(--sans); font-size: 0.84rem;
+      outline: none; resize: vertical; transition: all var(--t2) var(--ease);
+    }
+    .cmt-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-s); }
+    .cmt-post {
+      margin-top: 8px; padding: 7px 18px; float: right;
+      border: none; border-radius: var(--r-sm);
+      background: var(--accent); color: #fff;
+      font-size: 0.78rem; font-weight: 600; transition: background var(--t2) var(--ease);
+    }
+    .cmt-post:hover { background: var(--accent-deep); }
+
+    .cmt-list { display: flex; flex-direction: column; gap: 18px; }
+    .cmt-item { display: flex; gap: 12px; }
+    .cmt-item-av {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .cmt-item-body { flex: 1; }
+    .cmt-item-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .cmt-item-name { font-size: 0.8rem; font-weight: 700; color: var(--c1); }
+    .cmt-item-time { font-size: 0.68rem; color: var(--c3); }
+    .cmt-item-txt { font-size: 0.84rem; line-height: 1.6; color: var(--c2); }
+
+    /** ════════════════════════════════════════════════════
+        FOOTER
+    ════════════════════════════════════════════════════ **/
+    .footer {
+      background: var(--bg-raised); border-top: 1px solid var(--bd);
+      padding: 52px 28px 28px;
+      transition: background var(--t2) var(--ease);
+    }
+    .foot-in {
+      max-width: var(--max-w); margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px;
+    }
+    .foot-desc { font-size: 0.82rem; color: var(--c2); line-height: 1.65; margin-top: 16px; }
+    .foot-col h4 {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--c3); margin-bottom: 16px;
+    }
+    .foot-col ul { display: flex; flex-direction: column; gap: 9px; }
+    .foot-col li a { font-size: 0.82rem; color: var(--c2); transition: color var(--t1); }
+    .foot-col li a:hover { color: var(--accent); }
+    .foot-bot {
+      max-width: var(--max-w); margin: 28px auto 0;
+      padding-top: 20px; border-top: 1px solid var(--bd);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.7rem; color: var(--c3);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 960px) {
+      .main { grid-template-columns: 1fr; }
+      .side { order: -1; }
+      .foot-in { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .hero-card { min-height: 340px; }
+      .hero-body { padding: 28px; }
+      .hero-h { font-size: 1.85rem; }
+      .hero-sub { display: none; }
+      .art-inner { padding: 24px 20px 28px; }
+      .art-h1 { font-size: 1.55rem; }
+      .art-ov { padding: 14px 8px; }
+      .foot-in { grid-template-columns: 1fr; }
+      .foot-bot { flex-direction: column; gap: 6px; text-align: center; }
+    }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-prog" id="sp" aria-hidden="true"></div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav-in">
+      <a href="#" class="brand" aria-label="Pulse Home">
+        <div class="brand-mark" aria-hidden="true">⚡</div>
+  l̥ō      <span class="brand-name">Pulse</span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+        <input type="search" class="search-inp" id="dSearch" placeholder="Search articles…" aria-label="Search articles" />
+      </div>
+      <div class="nav-acts">
+        <button class="nav-btn" id="bmNav" aria-label="Bookmarks" title="Bookmarks">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="dot" id="bmDot">0</span>
+        </button>
+        <button class="nav-btn" id="thBtn" aria-label="Toggle theme"><span id="thIco">☀️</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mob-search">
+    <svg class="search-ico-m" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="search" id="mSearch" placeholder="Search articles…" aria-label="Search articles" />
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="hero" aria-label="Featured article"></section>
+
+  <!-- Categories -->
+  <div class="cat-bar" id="catBar" role="group" aria-label="Filter by category"></div>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <div class="main">
+    <section aria-label="Articles">
+      <div class="sec-title" id="secTitle">Latest Articles</div>
+      <div class="grid" id="grid"></div>
+      <div class="no-res" id="noRes" style="display:none">
+        <div class="ico">🔍</div>
+        <h4>No articles found</h4>
+        <p>Try a different keyword or category.</p>
+      </div>
+      <div class="load-wrap" id="loadWrap">
+        <button class="load-btn" id="loadBtn">Load more</button>
+      </div>
+    </section>
+
+    <aside class="side" aria-label="Sidebar">
+      <div class="side-box">
+        <div class="side-title">Trending</div>
+        <div class="trend-list" id="trendList"></div>
+      </div>
+      <div class="side-box">
+        <div class="side-title">Newsletter</div>
+        <p class="nl-p">Get the best stories in your inbox every week — zero noise, all signal.</p>
+        <form class="nl-form" id="nlForm">
+          <input type="email" class="nl-inp" id="nlEmail" placeholder="Your email address" required />
+          <button type="submit" class="nl-submit">Subscribe</button>
+        </form>
+        <p class="nl-fine">No spam. Unsubscribe anytime.</p>
+        <div class="nl-ok" id="nlOk" role="status">✅ You're subscribed!</div>
+      </div>
+      <div class="side-box">
+        <div class="side-title">Popular Tags</div>
+        <div class="tags-wrap" id="tagsWrap"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ══════════ ARTICLE MODAL ══════════ -->
+  <div class="art-ov" id="artOv" role="dialog" aria-modal="true" aria-label="Article reader" tabindex="-1">
+    <div class="art-modal" id="artModal"></div>
+  </div>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="foot-in">
+      <div class="foot-col">
+        <div class="brand"><div class="brand-mark">⚡</div><span class="brand-name">Pulse</span></div>
+        <p class="foot-desc">Curated stories from the world's brightest minds. Technology, business, science, and beyond — all in one beautiful feed.</p>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><ul><li><a href="#">Technology</a></li><li><a href="#">Business</a></li><li><a href="#">Science</a></li><li><a href="#">Lifestyle</a></li></ul></div>
+      <div class="foot-col"><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li><li><a href="#">Press</a></li></ul></div>
+      <div class="foot-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="yr"></span> Pulse, Inc.</span>
+      <span>Made with ♥ for readers everywhere.</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════
+       JS
+  ═══════════════════════════════════════════════════ -->
+  <script>
+  'use strict';
+
+  const q = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ── COLORS ─────────────────────────────────────── */
+  const C = [
+    'linear-gradient(135deg,#14b8a6,#0d9488)',
+    'linear-gradient(135deg,#f97316,#ea580c)',
+    'linear-gradient(135deg,#8b5cf6,#7c3aed)',
+    'linear-gradient(135deg,#ec4899,#db2777)',
+    'linear-gradient(135deg,#3b82f6,#2563eb)',
+    'linear-gradient(135deg,#f43f5e,#e11d48)',
+    'linear-gradient(135deg,#22c55e,#16a34a)',
+    'linear-gradient(135deg,#eab308,#ca8a04)',
+  ];
+
+  /* ── ARTICLES ───────────────────────────────────── */
+  const ARTICLES = [
+    { id:1, title:"The Rise of Artificial General Intelligence: What It Means for Humanity", desc:"As AI systems grow more capable, researchers debate whether AGI is decades or years away — and how society should prepare.", category:"Technology", author:"Anika Patel", date:"Apr 10, 2026", readTime:"8 min read",
+      img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80", likes:324, tags:["AI","Future","Deep Learning"], featured:true,
+      body:`<p>Artificial General Intelligence — the idea that a machine could possess the same breadth of cognitive ability as a human — has long been the holy grail of computer science. Recent breakthroughs in large language models, multimodal reasoning, and autonomous agents have reignited the debate.</p><h3>What separates AGI from today's AI?</h3><p>Current AI systems are narrow specialists. They can generate text, recognize images, or play chess at superhuman levels, but they cannot generalize across domains the way a child can learn to ride a bike and then reason about physics. AGI would represent a qualitative leap.</p><blockquote>"The challenge isn't building something that looks intelligent — it's building something that truly understands." — Dr. Sarah Chen, MIT CSAIL</blockquote><h3>The timeline debate</h3><p>Opinions vary wildly. Some researchers predict AGI within five years, while others argue we're still missing fundamental breakthroughs. What's clear is that the pace of progress has surprised even the most optimistic forecasters.</p><p>Whether AGI arrives in 2030 or 2060, the implications for labor markets, education, governance, and human identity are staggering. The time to prepare is now.</p>`,
+      comments:[{name:"Raj Kumar",text:"Fascinating read. I think we're closer than most people realize.",time:"2h ago",color:C[0]},{name:"Lisa Chen",text:"The ethical implications are massive. We need guardrails before capability.",time:"5h ago",color:C[1]}] },
+
+    { id:2, title:"Remote Work in 2026: The Hybrid Model That's Actually Working", desc:"Companies have finally cracked the code on hybrid work — here's what the winners are doing differently.", category:"Business", author:"Marcus Zhou", date:"Apr 9, 2026", readTime:"6 min read",
+      img:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80", likes:218, tags:["Remote Work","Productivity","Culture"], featured:false,
+      body:`<p>After years of experimentation, the data is in: hybrid organizations that get the balance right outperform both fully remote and fully in-office companies.</p><h3>The 3-2-1 Framework</h3><p>Three days of deep focused work (remote), two days of collaborative in-person sessions, one day of flexible personal development. This respects both individual productivity and team cohesion.</p><blockquote>"We stopped asking 'where should people work?' and started asking 'what does this work need?'" — VP of People, Stripe</blockquote><p>Companies that trust employees to make this judgment see 23% higher engagement and 31% lower turnover compared to rigid mandates.</p>`,
+      comments:[{name:"Sophie Adams",text:"This mirrors what we've seen at our company. Flexibility with structure is key.",time:"1d ago",color:C[2]}] },
+
+    { id:3, title:"CRISPR 3.0: Gene Editing Enters Its Most Ambitious Chapter", desc:"New base-editing techniques promise to cure genetic diseases without cutting DNA — and the first human trials are underway.", category:"Science", author:"Dr. Elena Voss", date:"Apr 8, 2026", readTime:"10 min read",
+      img:"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80", likes:412, tags:["CRISPR","Biotech","Medicine"], featured:false,
+      body:`<p>When CRISPR-Cas9 first arrived, it was revolutionary — but imprecise. Now, third-generation tools edit individual base pairs without ever cutting the DNA helix.</p><h3>How base editing works</h3><p>New enzymes function like pencil erasers — chemically converting one DNA letter to another at a precise location, dramatically reducing unintended mutations.</p><h3>First-in-human trials</h3><p>Verve Therapeutics has begun enrolling patients targeting PCSK9, a gene linked to dangerously high cholesterol. A single infusion could permanently lower LDL levels.</p><blockquote>"We're moving from treating symptoms to rewriting the code of disease itself." — Dr. David Liu, Broad Institute</blockquote>`,
+      comments:[{name:"Dr. Patel",text:"The precision improvements are remarkable. This is the future of medicine.",time:"3h ago",color:C[3]},{name:"Amy Wu",text:"I hope this technology remains accessible to everyone.",time:"8h ago",color:C[4]}] },
+
+    { id:4, title:"The Psychology of Minimalism: Why Less Really Does Mean More", desc:"Neuroscience reveals how reducing clutter — physical and digital — rewires your brain for focus and calm.", category:"Lifestyle", author:"Mira Tanaka", date:"Apr 7, 2026", readTime:"5 min read",
+      img:"https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800&q=80", likes:189, tags:["Minimalism","Psychology","Wellness"], featured:false,
+      body:`<p>We live in an age of excess — information, possessions, commitments. And our brains are paying the price. Visual clutter competes for neural representation, draining cognitive resources.</p><h3>The attention tax</h3><p>Princeton researchers found people in decluttered environments showed 15% better focus and 20% less cortisol. The solution is intentional curation — keeping only what genuinely serves your life.</p><blockquote>"Minimalism isn't about deprivation. It's about making room for what matters." — Joshua Fields Millburn</blockquote>`,
+      comments:[] },
+
+    { id:5, title:"India's Space Economy: From ISRO to a $50 Billion Industry", desc:"Private startups, satellite constellations, and lunar missions are positioning India as the next space superpower.", category:"Technology", author:"Vikram Reddy", date:"Apr 6, 2026", readTime:"7 min read",
+      img:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80", likes:297, tags:["Space","India","Startups"], featured:false,
+      body:`<p>India's space sector now boasts over 200 private companies. Skyroot Aerospace launched the first Indian private rocket. Agnikul pioneers 3D-printed engines. Pixxel builds the world's highest-resolution satellite constellation.</p><blockquote>"India's cost advantage combined with deep engineering talent makes it the ideal launchpad for global space ventures." — Pawan Goenka, IN-SPACe Chair</blockquote>`,
+      comments:[{name:"Arjun S.",text:"Proud to see India's space ecosystem flourishing!",time:"1d ago",color:C[5]}] },
+
+    { id:6, title:"The Global Chip War: How Semiconductors Became the New Oil", desc:"From geopolitics to supply chains, the battle for semiconductor supremacy is reshaping the world order.", category:"Business", author:"Jennifer Park", date:"Apr 5, 2026", readTime:"9 min read",
+      img:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80", likes:356, tags:["Semiconductors","Geopolitics","Trade"], featured:false,
+      body:`<p>Semiconductors power everything from smartphones to fighter jets. Yet global supply is concentrated in Taiwan and South Korea — the defining geopolitical vulnerability of our era.</p><h3>The TSMC factor</h3><p>TSMC produces over 90% of the world's most advanced chips. The U.S. CHIPS Act, Europe's Chips Act, and similar legislation represent over $200 billion in public-private investment.</p><blockquote>"Whoever controls chip manufacturing controls the 21st century economy." — Chris Miller</blockquote>`,
+      comments:[{name:"Tom L.",text:"Essential reading. The CHIPS Act is just the beginning.",time:"6h ago",color:C[6]},{name:"Nina K.",text:"Will distributed manufacturing ever truly reduce this risk?",time:"12h ago",color:C[7]}] },
+
+    { id:7, title:"Olympic Esports: Gaming Gets Its Biggest Stage Yet", desc:"The IOC's Olympic Esports Games debut this year — and it could change competitive gaming forever.", category:"Sports", author:"Carlos Rivera", date:"Apr 4, 2026", readTime:"5 min read",
+      img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80", likes:203, tags:["Esports","Olympics","Gaming"], featured:false,
+      body:`<p>With the inaugural Olympic Esports Games set for 2026, the IOC and gamers are cautiously optimistic. The average esports viewer is 26 — nearly two decades younger than the average Olympic broadcast viewer.</p><h3>What to expect</h3><p>Racing, sports simulation, and strategic games. For the esports industry, Olympic recognition means legitimacy. For the Olympics, it means relevance with younger audiences.</p>`,
+      comments:[] },
+
+    { id:8, title:"The Silent Mental Health Crisis Among Startup Founders", desc:"Behind unicorn valuations lies an epidemic of burnout, anxiety, and depression that nobody talks about.", category:"Lifestyle", author:"Dr. Rachel Wong", date:"Apr 3, 2026", readTime:"7 min read",
+      img:"https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?w=800&q=80", likes:445, tags:["Mental Health","Startups","Founders"], featured:false,
+      body:`<p>72% of startup founders report mental health concerns vs. 48% of the general population. Yet startup culture makes vulnerability feel like weakness.</p><h3>The loneliness paradox</h3><p>Founders are surrounded by people yet profoundly alone. The weight of responsibility creates a perfect storm for deterioration.</p><blockquote>"I had 200 employees depending on me and couldn't tell anyone I was falling apart." — Anonymous Series B founder</blockquote>`,
+      comments:[{name:"James F.",text:"This hit close to home. Thank you for writing it.",time:"4h ago",color:C[0]},{name:"Priya M.",text:"We need more conversations like this.",time:"1d ago",color:C[1]},{name:"Alex T.",text:"The loneliness paradox is so real.",time:"2d ago",color:C[2]}] },
+
+    { id:9, title:"Quantum Computing Hits 1000 Qubits — Now What?", desc:"IBM's latest processor crosses a major threshold, but practical quantum advantage remains tantalizingly close.", category:"Science", author:"Dr. Leo Strauss", date:"Apr 2, 2026", readTime:"8 min read",
+      img:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&q=80", likes:267, tags:["Quantum","Computing","Physics"], featured:false,
+      body:`<p>IBM's Condor processor with 1,000+ qubits represents a milestone. But raw count doesn't determine usefulness — today's qubits are "noisy" and lose quantum state quickly.</p><h3>The error correction challenge</h3><p>Practical quantum computing requires error-corrected logical qubits, each built from hundreds of physical qubits. The most promising near-term applications lie in molecular simulation, optimization, and cryptography.</p>`,
+      comments:[] },
+
+    { id:10, title:"The F1 Engineering Arms Race: How Data Science Wins Races", desc:"Inside the telemetry labs where sensors and data points shape every strategic decision on the grid.", category:"Sports", author:"Marco Bianchi", date:"Apr 1, 2026", readTime:"6 min read",
+      img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80", likes:178, tags:["F1","Data Science","Engineering"], featured:false,
+      body:`<p>A modern F1 car generates 1.5TB per race weekend. Over 300 sensors monitor everything from tire temperature to aerodynamic load, feeding real-time streams to engineers.</p><blockquote>"The fastest car doesn't always win. The smartest strategy does." — Adrian Newey</blockquote>`,
+      comments:[{name:"Lewis T.",text:"The data side of F1 is incredibly underrated!",time:"5h ago",color:C[3]}] },
+
+    { id:11, title:"Sustainable Architecture Is Transforming How Cities Are Built", desc:"Living buildings, net-zero skyscrapers, and biophilic design are reimagining urban spaces.", category:"Lifestyle", author:"Amara Okonkwo", date:"Mar 30, 2026", readTime:"6 min read",
+      img:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80", likes:156, tags:["Architecture","Sustainability","Design"], featured:false,
+      body:`<p>The built environment accounts for ~40% of global carbon emissions. A new generation of architects responds with designs that actively regenerate the environment.</p><h3>Living buildings</h3><p>The Living Building Challenge requires structures to generate more energy than they consume and use only non-toxic, locally sourced materials. Biophilic design reduces stress by 37% and increases productivity by 15%.</p>`,
+      comments:[] },
+
+    { id:12, title:"Inside the $3 Trillion Creator Economy: Who's Really Profiting?", desc:"The creator economy promises independence, but wealth concentrates at the top — just like traditional media.", category:"Business", author:"Tyler Henderson", date:"Mar 28, 2026", readTime:"7 min read",
+      img:"https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80", likes:289, tags:["Creator Economy","Social Media","Income"], featured:false,
+      body:`<p>Over 300M people worldwide consider themselves creators. Yet only 4% earn more than $100K/year. The top 1% capture over 60% of total revenue.</p><blockquote>"The creator economy didn't eliminate gatekeepers — it replaced human editors with algorithm engineers." — Hank Green</blockquote><p>New models like membership platforms and creator cooperatives are emerging as alternatives.</p>`,
+      comments:[{name:"Sarah K.",text:"The 4% stat is stunning. We need to talk about this more.",time:"2d ago",color:C[4]}] },
+  ];
+
+  const CATS = ['All','Technology','Business','Science','Lifestyle','Sports'];
+  const TAGS = [...new Set(ARTICLES.flatMap(a=>a.tags))];
+
+  /* ── STATE ──────────────────────────────────────── */
+  let cat = 'All', query = '', shown = 6;
+  let bm = JSON.parse(localStorage.getItem('pulse_bm')||'[]');
+  let lk = JSON.parse(localStorage.getItem('pulse_lk')||'{}');
+
+  /* ── THEME ──────────────────────────────────────── */
+  (function(){
+    const s = localStorage.getItem('pulse_th');
+    const sys = matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+    setTh(s||sys);
+  })();
+  function setTh(t){ document.documentElement.setAttribute('data-theme',t); q('thIco').textContent=t==='dark'?'☀️':'🌙'; localStorage.setItem('pulse_th',t); }
+  q('thBtn').addEventListener('click',()=>setTh(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  /* ── SCROLL ─────────────────────────────────────── */
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement.scrollHeight-innerHeight;
+    q('sp').style.width=(h>0?(scrollY/h)*100:0)+'%';
+    q('nav').classList.toggle('scrolled',scrollY>10);
+  },{passive:true});
+
+  /* ── HERO ───────────────────────────────────────── */
+  function renderHero(){
+    const a=ARTICLES.find(x=>x.featured)||ARTICLES[0];
+    q('hero').innerHTML=`
+      <div class="hero-card" data-id="${a.id}">
+        <div class="hero-bg" style="background-image:url('${a.img}')"></div>
+        <div class="hero-ov"></div>
+        <div class="hero-body">
+          <span class="hero-pill">${a.category}</span>
+          <h2 class="hero-h">${a.title}</h2>
+          <p class="hero-sub">${a.desc}</p>
+          <div class="hero-row">
+            <div class="hero-auth"><div class="av" style="background:${C[a.id%C.length]}">${initials(a.author)}</div><span>${a.author}</span></div>
+            <div class="hero-dot"></div><span>${a.date}</span>
+            <div class="hero-dot"></div><span>${a.readTime}</span>
+          </div>
+        </div>
+      </div>`;
+    q('hero').querySelector('.hero-card').addEventListener('click',()=>openArt(a.id));
+  }
+
+  function initials(name){ return name.split(' ').map(w=>w[0]).join(''); }
+
+  /* ── CATEGORIES ─────────────────────────────────── */
+  function renderCats(){
+    q('catBar').innerHTML=`<div class="cat-bar-inner">${CATS.map(c=>`<button class="cat-btn ${c===cat?'active':''}" data-c="${c}">${c}</button>`).join('')}</div>`;
+    q('catBar').querySelectorAll('.cat-btn').forEach(b=>b.addEventListener('click',()=>{ cat=b.dataset.c; shown=6; renderCats(); renderCards(); }));
+  }
+
+  /* ── FILTER ─────────────────────────────────────── */
+  function filtered(){
+    let l=[...ARTICLES];
+    if(cat!=='All') l=l.filter(a=>a.category===cat);
+    if(query){ const s=query.toLowerCase(); l=l.filter(a=>a.title.toLowerCase().includes(s)||a.desc.toLowerCase().includes(s)||a.category.toLowerCase().includes(s)||a.tags.some(t=>t.toLowerCase().includes(s))); }
+    return l;
+  }
+
+  /* ── CARDS ──────────────────────────────────────── */
+  function renderCards(){
+    const g=q('grid'), f=filtered(), vis=f.slice(0,shown);
+    q('secTitle').textContent = query ? `Results for "${query}"` : cat==='All' ? 'Latest Articles' : cat;
+    if(!vis.length){ g.innerHTML=''; q('noRes').style.display='block'; q('loadWrap').style.display='none'; return; }
+    q('noRes').style.display='none';
+    q('loadWrap').style.display=shown>=f.length?'none':'block';
+
+    g.innerHTML=vis.map(a=>{
+      const saved=bm.includes(a.id), liked=lk[a.id], lc=a.likes+(liked?1:0);
+      return `<article class="card" data-id="${a.id}">
+        <div class="card-thumb">
+          <div class="card-img" style="background-image:url('${a.img}')"></div>
+          <div class="card-img-ov"></div>
+          <span class="card-pill">${a.category}</span>
+          <button class="card-bm ${saved?'saved':''}" data-bm="${a.id}" aria-label="Bookmark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">${a.tags.slice(0,2).map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>
+          <h4 class="card-h">${a.title}</h4>
+          <p class="card-p">${a.desc}</p>
+          <div class="card-foot">
+            <div class="card-auth">
+              <div class="av card-av" style="background:${C[a.id%C.length]}">${initials(a.author)}</div>
+              <div><span class="card-auth-name">${a.author}</span><span class="card-auth-date">${a.date} · ${a.readTime}</span></div>
+            </div>
+            <button class="like-btn ${liked?'liked':''}" data-lk="${a.id}" aria-label="Like">
+              <span class="heart-ico">${liked?'❤️':'🤍'}</span><span>${lc}</span>
+            </button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+
+    g.querySelectorAll('.card').forEach(c=>{
+      c.addEventListener('click',e=>{
+        if(e.target.closest('.card-bm')||e.target.closest('.like-btn')) return;
+        openArt(+c.dataset.id);
+      });
+    });
+    g.querySelectorAll('.card-bm').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); toggleBm(+b.dataset.bm);}));
+    g.querySelectorAll('.like-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); toggleLk(+b.dataset.lk);}));
+  }
+
+  /* ── SKELETONS ──────────────────────────────────── */
+  function renderSkel(){
+    q('grid').innerHTML=Array(6).fill('').map(()=>`<div class="sk-card"><div class="sk-img skel"></div><div class="sk-body"><div class="sk-ln w60 skel"></div><div class="sk-ln w80 skel"></div><div class="sk-ln w45 skel"></div></div></div>`).join('');
+  }
+
+  /* ── TRENDING ───────────────────────────────────── */
+  function renderTrend(){
+    const top=[...ARTICLES].sort((a,b)=>b.likes-a.likes).slice(0,5);
+    q('trendList').innerHTML=top.map((a,i)=>`
+      <div class="trend-item" data-id="${a.id}">
+        <span class="trend-n">0${i+1}</span>
+        <div class="trend-body"><strong>${a.title}</strong><div class="trend-meta">${a.author} · ${a.readTime}</div></div>
+      </div>`).join('');
+    q('trendList').querySelectorAll('.trend-item').forEach(t=>t.addEventListener('click',()=>openArt(+t.dataset.id)));
+  }
+
+  /* ── TAGS ───────────────────────────────────────── */
+  function renderTags(){
+    q('tagsWrap').innerHTML=TAGS.map(t=>`<span class="tag-c" data-t="${t}">${t}</span>`).join('');
+    q('tagsWrap').querySelectorAll('.tag-c').forEach(c=>c.addEventListener('click',()=>{
+      query=c.dataset.t; q('dSearch').value=query; if(q('mSearch'))q('mSearch').value=query;
+      cat='All'; shown=6; renderCats(); renderCards();
+      scrollTo({top:q('catBar').offsetTop-80,behavior:'smooth'});
+    }));
+  }
+
+  /* ── BOOKMARKS ──────────────────────────────────── */
+  function toggleBm(id){ bm.includes(id)?bm=bm.filter(b=>b!==id):bm.push(id); localStorage.setItem('pulse_bm',JSON.stringify(bm)); updBmDot(); renderCards(); }
+  function updBmDot(){ const d=q('bmDot'); d.textContent=bm.length; d.classList.toggle('show',bm.length>0); }
+
+  /* ── LIKES ──────────────────────────────────────── */
+  function toggleLk(id){ lk[id]=!lk[id]; localStorage.setItem('pulse_lk',JSON.stringify(lk)); renderCards(); }
+
+  /* ── SEARCH ─────────────────────────────────────── */
+  let st;
+  function doSearch(v){ clearTimeout(st); st=setTimeout(()=>{ query=v.trim(); cat='All'; shown=6; renderCats(); renderCards(); },220); }
+  q('dSearch').addEventListener('input',e=>{doSearch(e.target.value); if(q('mSearch'))q('mSearch').value=e.target.value;});
+  if(q('mSearch'))q('mSearch').addEventListener('input',e=>{doSearch(e.target.value); q('dSearch').value=e.target.value;});
+
+  q('loadBtn').addEventListener('click',()=>{ shown+=6; renderCards(); });
+
+  /* ── BOOKMARK NAV ───────────────────────────────── */
+  q('bmNav').addEventListener('click',()=>{
+    if(!bm.length) return;
+    query=''; q('dSearch').value=''; if(q('mSearch'))q('mSearch').value='';
+    cat='All'; shown=100; renderCats();
+    const ba=ARTICLES.filter(a=>bm.includes(a.id));
+    q('secTitle').textContent='Bookmarked';
+    const g=q('grid'); g.innerHTML='';
+    q('noRes').style.display=ba.length?'none':'block'; q('loadWrap').style.display='none';
+    ba.forEach(a=>{
+      const liked=lk[a.id], lc=a.likes+(liked?1:0);
+      g.insertAdjacentHTML('beforeend',`<article class="card" data-id="${a.id}"><div class="card-thumb"><div class="card-img" style="background-image:url('${a.img}')"></div><div class="card-img-ov"></div><span class="card-pill">${a.category}</span><button class="card-bm saved" data-bm="${a.id}" aria-label="Bookmark"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></div><div class="card-body"><div class="card-tags">${a.tags.slice(0,2).map(t=>`<span class="card-tag">${t}</span>`).join('')}</div><h4 class="card-h">${a.title}</h4><p class="card-p">${a.desc}</p><div class="card-foot"><div class="card-auth"><div class="av card-av" style="background:${C[a.id%C.length]}">${initials(a.author)}</div><div><span class="card-auth-name">${a.author}</span><span class="card-auth-date">${a.date}</span></div></div><button class="like-btn ${liked?'liked':''}" data-lk="${a.id}"><span class="heart-ico">${liked?'❤️':'🤍'}</span><span>${lc}</span></button></div></div></article>`);
+    });
+    g.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{ if(e.target.closest('.card-bm')||e.target.closest('.like-btn'))return; openArt(+c.dataset.id); }));
+    g.querySelectorAll('.card-bm').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();toggleBm(+b.dataset.bm);}));
+    g.querySelectorAll('.like-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();toggleLk(+b.dataset.lk);}));
+    scrollTo({top:q('catBar').offsetTop-80,behavior:'smooth'});
+  });
+
+  /* ── ARTICLE MODAL ──────────────────────────────── */
+  function openArt(id){
+    const a=ARTICLES.find(x=>x.id===id); if(!a) return;
+    const saved=bm.includes(a.id), liked=lk[a.id], lc=a.likes+(liked?1:0);
+    q('artModal').innerHTML=`
+      <button class="art-close" aria-label="Close"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div class="art-hero-img" style="background-image:url('${a.img}')"></div>
+      <div class="art-inner">
+        <span class="art-badge">${a.category}</span>
+        <h1 class="art-h1">${a.title}</h1>
+        <div class="art-meta-bar">
+          <div class="art-auth-info"><div class="av art-av" style="background:${C[a.id%C.length]}">${initials(a.author)}</div><div><div class="art-auth-name">${a.author}</div><div class="art-date">${a.date}</div></div></div>
+          <div class="art-read"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${a.readTime}</div>
+          <div class="art-acts">
+            <button class="art-act-btn" id="mLike" aria-label="Like"><span>${liked?'❤️':'🤍'}</span></button>
+            <button class="art-act-btn ${saved?'bmsaved':''}" id="mBm" aria-label="Bookmark"><svg width="13" height="13" viewBox="0 0 24 24" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+          </div>
+        </div>
+        <div class="art-body">${a.body}</div>
+        <div class="art-tags">${a.tags.map(t=>`<span class="art-tag">#${t}</span>`).join('')}</div>
+        <div class="share-row"><span>Share this article</span>
+          <button class="share-icon-btn" title="X">𝕏</button>
+          <button class="share-icon-btn" title="LinkedIn">in</button>
+          <button class="share-icon-btn" title="Facebook">f</button>
+          <button class="share-icon-btn" title="Copy link">🔗</button>
+        </div>
+        <div class="cmt-sec">
+          <div class="cmt-title">💬 Comments (${a.comments.length})</div>
+          <div class="cmt-form"><div class="cmt-form-av">Y</div><div class="cmt-form-body"><textarea class="cmt-input" placeholder="Share your thoughts…" rows="2"></textarea><button class="cmt-post">Post</button></div></div>
+          <div class="cmt-list">
+            ${a.comments.map(c=>`<div class="cmt-item"><div class="cmt-item-av" style="background:${c.color}">${initials(c.name)}</div><div class="cmt-item-body"><div class="cmt-item-hdr"><span class="cmt-item-name">${c.name}</span><span class="cmt-item-time">${c.time}</span></div><p class="cmt-item-txt">${c.text}</p></div></div>`).join('')}
+            ${!a.comments.length?'<p style="font-size:0.82rem;color:var(--c3);text-align:center;padding:10px 0">No comments yet. Be the first!</p>':''}
+          </div>
+        </div>
+      </div>`;
+
+    const ov=q('artOv'); ov.classList.add('open'); ov.scrollTop=0; document.body.style.overflow='hidden';
+    q('artModal').querySelector('.art-close').addEventListener('click',closeArt);
+    q('mLike').addEventListener('click',()=>{toggleLk(a.id);openArt(a.id);});
+    q('mBm').addEventListener('click',()=>{toggleBm(a.id);openArt(a.id);});
+    q('artModal').querySelector('.cmt-post').addEventListener('click',()=>{
+      const inp=q('artModal').querySelector('.cmt-input'), t=inp.value.trim();
+      if(!t) return; a.comments.unshift({name:'You',text:t,time:'Just now',color:C[0]}); inp.value=''; openArt(a.id);
+    });
+    q('artModal').querySelectorAll('.share-icon-btn').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,1000);}));
+  }
+
+  function closeArt(){ q('artOv').classList.remove('open'); document.body.style.overflow=''; }
+  q('artOv').addEventListener('click',e=>{if(e.target===q('artOv'))closeArt();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&q('artOv').classList.contains('open'))closeArt();});
+
+  /* ── NEWSLETTER ─────────────────────────────────── */
+  q('nlForm').addEventListener('submit',e=>{e.preventDefault();if(!q('nlEmail').value.trim())return;q('nlForm').style.display='none';q('nlOk').classList.add('show');localStorage.setItem('pulse_nl',q('nlEmail').value);});
+
+  /* ── INIT ───────────────────────────────────────── */
+  (async()=>{
+    renderSkel();
+    await sleep(700);
+    renderHero(); renderCats(); renderCards(); renderTrend(); renderTags(); updBmDot();
+    q('yr').textContent=new Date().getFullYear();
+    if(localStorage.getItem('pulse_nl')){q('nlForm').style.display='none';q('nlOk').classList.add('show');}
+  })();
+  </script>
+</body>
+</html>
